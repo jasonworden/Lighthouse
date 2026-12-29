@@ -357,7 +357,7 @@ React 19.3 (the repo's real version; `CLAUDE.md` still says 18). MUI 9
 
 ```mermaid
 C4Container
-  title Container — story 6249 (unchanged containers; the change is inside the SPA)
+  title Container — story 6249 (unchanged containers, the change is inside the SPA)
   Person(lead, "Delivery lead / flow coach")
   Container(spa, "Lighthouse web app", "React 19 + MUI", "Team and Portfolio metrics dashboards")
   Container(api, "Lighthouse backend", "ASP.NET Core", "Metrics endpoints")

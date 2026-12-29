@@ -235,7 +235,7 @@ sequenceDiagram
     FE->>IdP: 302 → authorizationUrl (with redirect_uri = BaseUrl/api/oauth/callback)
     Admin->>IdP: Consent
     IdP->>API: GET /api/oauth/callback?code&state (browser-driven)
-    API->>API: Verify state HMAC (CSRF; no session store)
+    API->>API: Verify state HMAC (CSRF#59; no session store)
     API->>IdP: POST token endpoint (server-to-server) { code, clientId, clientSecret }
     IdP->>API: { accessToken, refreshToken, expiresIn }
     API->>DB: Persist OAuthCredential (Status=Valid, tokens encrypted)
@@ -1230,8 +1230,8 @@ sequenceDiagram
     Host->>Ready: ApplicationStopping → flip NotReady (US-03 AC2)
     Ready-->>LB: 503 on next readiness probe
     LB->>LB: stop routing new requests to this pod
-    Host->>Queue: stop intake; drain in-flight (or safely re-enqueue) (US-03 AC1)
-    Host->>Conn: let in-flight HTTP finish; SignalR clients reconnect to another pod (backplane)
+    Host->>Queue: stop intake#59; drain in-flight (or safely re-enqueue) (US-03 AC1)
+    Host->>Conn: let in-flight HTTP finish#59; SignalR clients reconnect to another pod (backplane)
     Queue-->>Host: drained within ShutdownTimeout (HostOptions, bounded by terminationGracePeriodSeconds)
     Host->>K8s: host reports Stopped → pod exits (zero dropped requests)
     Note over K8s,Conn: Standalone (US-03 AC3): Ctrl-C → same drain → exits exactly as today

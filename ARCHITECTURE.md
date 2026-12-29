@@ -256,12 +256,12 @@ sequenceDiagram
   participant Q as Update queue
   U->>U: refresh + commit
   U->>D: PublishAsync(UnitItemsRefreshed) — after-commit
-  D->>D: CreateScope() + GetServices&lt;handler&gt;()
+  D->>D: CreateScope() + GetServices#lt;handler#gt;()
   loop each handler (isolated try/catch)
     D->>H: HandleAsync(event)
     H->>Q: EnqueueUpdate(heavy work)
   end
-  Note over D,H: a throwing handler is logged & skipped;<br/>the committed fact survives and recovers on the next re-sync (no outbox)
+  Note over D,H: a throwing handler is logged & skipped#59;<br/>the committed fact survives and recovers on the next re-sync (no outbox)
 ```
 
 **Event families** (where the seam pays off): A — refresh-completed pipelines (`UnitItemsRefreshed`, `TeamDataRefreshed`); B — lifecycle (`*Created`/`*Deleted`); C — cross-aggregate triggers (e.g. team-refresh → forecast trigger, now a `TeamDataRefreshed` handler instead of a cross-module call; team-refresh → Team metrics update, a Metrics handler of `TeamDataRefreshed` since Story 6360, registered first so the later handlers read fresh metrics — a failed metrics save is logged and skipped like any handler's, so the refresh still counts as done and the Team keeps its old update time and is due again; likewise `FeatureRankChanged` / `FeatureOrderingPolicyChanged` → a coalesced forecast recompute, ADR-133; `ConnectionFetchShapeChanged` → each owning Team and Portfolio queued for an update, ADR-239; and `LevelFreshnessChanged` → the refresh loop woken through Work Items' `IRefreshLoopWakeUp`, so a lowered data freshness value is applied at once, Epic 6474 slice 16); D — work-item and feature state transitions (`WorkItemTransitioned`/`BecameStale`/`Blocked`/`Unblocked`, `FeatureBlocked`/`FeatureUnblocked` — the capture seam for blocked spells, ADR-068/104); E — connection/credential health; F — **history recorders**: handlers on the refresh events append the day's row to the day-keyed snapshot tables (§6).

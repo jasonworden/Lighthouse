@@ -658,7 +658,7 @@ sequenceDiagram
   participant H as Fan-out handler
   participant Q as Update queue
   Note over C: the SPA already holds usedBy from the list read and asks first (S1, S4, S5)
-  C->>P: PUT connection (startUpdates absent = true; Save only sends false)
+  C->>P: PUT connection (startUpdates absent = true#59; Save only sends false)
   P->>P: render connection share (before)
   P->>P: merge, validate, licence check
   alt refused (400/403/409/404)

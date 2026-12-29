@@ -826,7 +826,7 @@ C4Context
 
 ```mermaid
 C4Container
-  title Container — Lighthouse (no container changes; the SPA's routes change)
+  title Container — Lighthouse (no container changes, the SPA's routes change)
   Person(admin, "System Admin")
   Container(spa, "Frontend SPA", "React 19, MUI, React Router", "Settings areas Organization, Access, System")
   Container(api, "Backend API", "ASP.NET Core .NET 10", "Serves the SPA (UseSpa fallback) and /api/latest")

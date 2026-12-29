@@ -493,7 +493,7 @@ flowchart TD
     bcsv -->|read by| guard
     allow[("budget + allowlist JSON<br/>unit → reason, ceiling")] -->|read by| guard
     bsrc[("backend test source tree<br/>Lighthouse.Backend.Tests/**/*.cs")] -->|scanned by| guard
-    guard -->|fails job naming unit, time, budget<br/>(backend: warns until switched)| dev
+    guard -->|"fails job naming unit, time, budget<br/>(backend: warns until switched)"| dev
     nunit -.->|LIGHTHOUSE_FIXTURE_TIMING=1, local| fst["FixtureSetupTimer CSV<br/>(set-up vs body per fixture)"]
 ```
 
