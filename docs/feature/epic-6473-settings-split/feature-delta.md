@@ -812,7 +812,7 @@ Repeated briefly for the handoff.
 
 ```mermaid
 C4Context
-  title System Context — Lighthouse (unchanged by #6473)
+  title System Context — Lighthouse (unchanged by epic 6473)
   Person(admin, "System Admin / platform operator", "Sets up how the organisation works; runs the instance")
   Person(reader, "Team or Portfolio reader", "Reads forecasts; manages own API keys")
   System(lighthouse, "Lighthouse", "Forecasting and flow metrics")
